@@ -1,0 +1,26 @@
+{
+  "name": "supercharge-standalone",
+  "version": "1.0.0",
+  "description": "Akkuschonendes Laden von 1 bis 4 E-Bikes über Home Assistant – eigenständiger Dienst (z. B. im Proxmox-LXC)",
+  "author": {
+    "name": "Andreas Voigtländer"
+  },
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vogi13/supercharge-standalone"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "mocha test/sim.test.js test/ha.test.js --exit"
+  },
+  "devDependencies": {
+    "mocha": "^10.8.2",
+    "ws": "^8.18.0"
+  }
+}

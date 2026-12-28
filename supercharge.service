@@ -1,0 +1,22 @@
+[Unit]
+Description=Supercharge – akkuschonendes E-Bike-Laden über Home Assistant
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=supercharge
+Group=supercharge
+Environment=SUPERCHARGE_DATEN=/var/lib/supercharge
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /opt/supercharge/index.js
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+
+# Absicherung: eigener Benutzer ohne Rechte, darf nur /var/lib/supercharge beschreiben.
+# (Keine Namespace-Optionen wie PrivateTmp/ProtectSystem – die scheitern in unprivilegierten LXC ohne „nesting“.)
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

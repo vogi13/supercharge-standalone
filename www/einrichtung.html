@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18201a">
+<link rel="icon" type="image/png" href="icon.png">
+<title>Supercharge – Einrichtung</title>
+<!--SUPERCHARGE-SERVER-->
+<style>
+:root{
+  --bg:#f3f5f2; --card:#ffffff; --ink:#18201a; --muted:#59625c; --line:#e2e7e2; --soft:#eef1ee;
+  --ok:#166534; --ok-soft:#dcf3e3; --danger:#b91c1c; --danger-soft:#fde4e4; --warn:#b45309; --warn-soft:#fdf0dc;
+  --radius:22px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1311; --card:#171c19; --ink:#e8ede9; --muted:#97a19a; --line:#29302c; --soft:#222925;
+    --ok:#4ade80; --ok-soft:#163323; --danger:#f87171; --danger-soft:#3a1c1c; --warn:#fbbf24; --warn-soft:#3a2d14;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+main{max-width:860px;margin:0 auto;padding:16px 16px 120px}
+header{display:flex;align-items:center;gap:10px;margin:4px 0 16px}
+header h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}
+header a{color:var(--ink);display:flex;padding:8px;margin-left:-8px;border-radius:12px}
+header a:hover{background:var(--soft)}
+.ver{margin-left:auto;color:var(--muted);font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:18px}
+.card > p.hint{margin:0 0 14px}
+.hint{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-weight:600;font-size:14px}
+.field input:not([type=checkbox]),.field select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
+.field input:focus,.field select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.field small{color:var(--muted);font-size:12.5px}
+.check{display:flex;align-items:flex-start;gap:10px;font-weight:600;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink);flex:none}
+.check span small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.btn{min-height:44px;border:0;border-radius:12px;font-weight:700;padding:0 16px;cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:var(--soft)}
+.btn.del{background:var(--danger-soft);color:var(--danger)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status{padding:10px 12px;border-radius:12px;font-size:14px;margin-top:12px}
+.status.ok{background:var(--ok-soft);color:var(--ok)}
+.status.err{background:var(--danger-soft);color:var(--danger)}
+.status.warn{background:var(--warn-soft);color:var(--warn)}
+.rad{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;border-left:6px solid var(--c, var(--muted))}
+.rad h3{margin:0;font-size:16px;flex:1}
+.tage{display:flex;gap:6px;flex-wrap:wrap}
+.tage label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600}
+.tage input{accent-color:var(--ink)}
+.log{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;max-height:360px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.log .warn,.log .error{color:var(--danger)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .msg{flex:1;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+code{background:var(--soft);padding:1px 5px;border-radius:6px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="./" aria-label="Zurück zur App"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <h1>Einrichtung</h1>
+    <span class="ver" id="ver"></span>
+  </header>
+
+  <section class="card" id="anmeldung" hidden>
+    <h2>App-Passwort</h2>
+    <p class="hint">Diese Supercharge-Installation ist mit einem Passwort geschützt.</p>
+    <div class="row"><div class="field" style="flex:1"><input id="pw" type="password" autocomplete="current-password" aria-label="App-Passwort"></div><button class="btn dark" id="pwOk">Anmelden</button></div>
+  </section>
+
+  <div id="inhalt" hidden>
+  <nav id="nav">
+    <button data-tab="ha" class="on">Home Assistant</button>
+    <button data-tab="raeder">Räder</button>
+    <button data-tab="laden">Laden</button>
+    <button data-tab="backup">Backup</button>
+    <button data-tab="app">App</button>
+    <button data-tab="log">Protokoll</button>
+  </nav>
+
+  <!-- Home Assistant -->
+  <section class="card" data-sec="ha">
+    <h2>Home Assistant</h2>
+    <p class="hint">Supercharge liest Leistung und Schaltzustand der Steckdosen über die WebSocket-API von Home Assistant und schaltet sie dort.</p>
+    <div class="grid">
+      <div class="field full">
+        <label for="haUrl">Adresse</label>
+        <input id="haUrl" placeholder="http://192.168.178.20:8123" autocomplete="off" spellcheck="false">
+        <small>So, wie Home Assistant im Browser aufgerufen wird – mit Port, ohne <code>/lovelace</code>.</small>
+      </div>
+      <div class="field full">
+        <label for="haToken">Langlebiger Zugangstoken</label>
+        <input id="haToken" type="password" autocomplete="off" spellcheck="false">
+        <small>Bei einer neuen Adresse muss der Token neu eingetragen werden. In Home Assistant: unten links auf den eigenen Namen → <strong>Sicherheit</strong> → ganz unten <strong>Langlebige Zugangstokens</strong> → „Token erstellen“. <span id="tokenHint"></span></small>
+      </div>
+      <label class="check full"><input type="checkbox" id="haSensoren"><span>Ladestand und Status an Home Assistant melden
+        <small>Legt je Rad die Entitäten <code>sensor.supercharge_radN_ladestand</code>, <code>…_status</code>, <code>…_restzeit</code>, <code>…_ziel</code>, <code>…_phase</code> und <code>binary_sensor.supercharge_radN_laedt</code> an. Das Ereignis <code>supercharge_ladung_beendet</code> wird immer gesendet.</small></span></label>
+      <div class="full row"><button class="btn ghost" id="testen">Verbindung testen</button><span class="hint" id="testInfo"></span></div>
+    </div>
+    <div class="status" id="haStatus" hidden></div>
+  </section>
+
+  <!-- Räder -->
+  <section class="card" data-sec="raeder" hidden>
+    <h2>Räder</h2>
+    <p class="hint">Bis zu 4 Räder. Die Nummer bestimmt, wo Ladekurve und Statistik gespeichert sind – ein Umbenennen ändert daran nichts. Schalter und Leistung: die Entitäten der Steckdose in Home Assistant (bei Shelly z. B. <code>switch.shelly…</code> und <code>sensor.shelly…_power</code>). Nach „Verbindung testen“ werden sie vorgeschlagen.</p>
+    <div id="raeder"></div>
+    <button class="btn ghost" id="radNeu">+ Rad hinzufügen</button>
+  </section>
+
+  <!-- Laden -->
+  <section class="card" data-sec="laden" hidden>
+    <h2>Laden</h2>
+    <div class="grid">
+      <div class="field full"><label for="tempEntity">Temperatursensor (optional)</label><input id="tempEntity" list="dlTemp" placeholder="sensor.garage_temperatur" spellcheck="false">
+        <small>Mit Sensor wählt Supercharge beim Start Sommer- oder Winterkurve.</small></div>
+      <div class="field"><label for="tempSchwelle">Winterkurve unter (°C)</label><input id="tempSchwelle" type="number" step="0.5"></div>
+      <div class="field"><label for="tempMaxAlterH">Messwert gilt höchstens (h)</label><input id="tempMaxAlterH" type="number" step="0.25" min="0"><small>0 = unbegrenzt. Home Assistant meldet unveränderte Werte nicht neu – daher Standard 0.</small></div>
+      <div class="field"><label for="minLeistung">Abschalt-Schwelle (W)</label><input id="minLeistung" type="number" step="0.5" min="0"><small>Darunter gilt das Ladegerät als fertig bzw. kein Akku angesteckt.</small></div>
+      <div class="field"><label for="maxLadezeitH">Sicherheitsabschaltung nach (h)</label><input id="maxLadezeitH" type="number" step="0.5" min="1" max="24"></div>
+      <div class="field"><label for="sitzungMaxMin">Fortsetzen nach Neustart, wenn kürzer als (min)</label><input id="sitzungMaxMin" type="number" min="5" max="1440"></div>
+      <div class="field"><label for="parkSoc">Bei 100 % mit Uhrzeit: Pause bei (%)</label><input id="parkSoc" type="number" min="50" max="95"></div>
+      <div class="field"><label for="pufferMin">Puffer vor der Fertig-Uhrzeit (min)</label><input id="pufferMin" type="number" min="0" max="180"></div>
+      <div class="field"><label for="minPauseMin">Kürzeste sinnvolle Pause (min)</label><input id="minPauseMin" type="number" min="0" max="180"></div>
+      <div class="field"><label for="zielLagerung">Ziel „Lagerung“ (%)</label><input id="zielLagerung" type="number" min="20" max="95"></div>
+      <div class="field"><label for="zielAlltag">Ziel „Alltag“ (%)</label><input id="zielAlltag" type="number" min="20" max="99"></div>
+    </div>
+  </section>
+
+  <!-- Backup -->
+  <section class="card" data-sec="backup" hidden>
+    <h2>Backup aussparen</h2>
+    <p class="hint">Nur nötig, wenn Home Assistant oder dieser Container regelmäßig für ein Backup angehalten wird (z. B. Proxmox-Backup im Modus „Stopp“). Bei „Snapshot“ läuft alles weiter – dann ausgeschaltet lassen.</p>
+    <div class="grid">
+      <label class="check full"><input type="checkbox" id="bAktiv"><span>Backup-Zeitfenster beim Planen aussparen</span></label>
+      <div class="field"><label for="bStart">Beginn</label><input id="bStart" type="time"></div>
+      <div class="field"><label for="bDauer">Dauer (min)</label><input id="bDauer" type="number" min="0" max="240"></div>
+      <div class="field"><label for="bVorher">Puffer davor (min)</label><input id="bVorher" type="number" min="0" max="120"></div>
+      <div class="field"><label for="bNachher">Puffer danach (min)</label><input id="bNachher" type="number" min="0" max="120"></div>
+      <div class="full field"><label>Wochentage</label><div class="tage" id="bTage"></div></div>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section class="card" data-sec="app" hidden>
+    <h2>App</h2>
+    <div class="grid">
+      <div class="field"><label for="port">Port</label><input id="port" type="number" min="1" max="65535"><small>Standard 8095. Nach einer Änderung ist die App unter dem neuen Port erreichbar.</small></div>
+      <div class="field"><label for="bind">Nur auf dieser IP lauschen</label><input id="bind" placeholder="0.0.0.0 = alle" spellcheck="false"></div>
+      <div class="field full"><label for="appPw">App-Passwort (optional)</label><input id="appPw" type="password" autocomplete="new-password"><small id="pwHint">Leer lassen = kein Passwort.</small></div>
+      <label class="check full" id="pwDelWrap" hidden><input type="checkbox" id="pwDel"><span>Passwort entfernen</span></label>
+    </div>
+  </section>
+
+  <!-- Protokoll -->
+  <section class="card" data-sec="log" hidden>
+    <div class="row" style="margin-bottom:10px"><h2 style="flex:1;margin:0">Protokoll</h2><button class="btn ghost" id="logNeu">Aktualisieren</button></div>
+    <div class="log" id="log">…</div>
+    <p class="hint">Die letzten 300 Meldungen seit dem Start. Vollständig im Container mit <code>journalctl -u supercharge -f</code>.</p>
+  </section>
+  </div>
+</main>
+
+<div class="bar" id="bar" hidden><div class="in"><span class="msg" id="barMsg">Speichern startet Supercharge neu. Laufende Ladungen werden fortgesetzt.</span><button class="btn dark" id="speichern">Speichern</button></div></div>
+
+<datalist id="dlSchalter"></datalist>
+<datalist id="dlLeistung"></datalist>
+<datalist id="dlTemp"></datalist>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const FARBEN = { blau: ['Blau', '#2563eb'], orange: ['Orange', '#c2410c'], gruen: ['Grün', '#0f766e'], lila: ['Lila', '#7c3aed'] };
+const TAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const CFG_KEY = 'supercharge.cfg';
+let appCfg = {}; try { appCfg = JSON.parse(localStorage.getItem(CFG_KEY) || '{}') || {}; } catch (e) { /* egal */ }
+const hdr = () => (appCfg.webPass ? { Authorization: `Bearer ${encodeURIComponent(appCfg.webPass)}` } : {});
+let K = null, raeder = [];
+
+async function api(pfad, body) {
+  const r = await fetch(pfad, body === undefined ? { cache: 'no-store', headers: hdr() }
+    : { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', ...hdr() }, body: JSON.stringify(body) });
+  let j = {}; try { j = await r.json(); } catch (e) { /* leer */ }
+  if (r.status === 401) { const e = new Error('Passwort'); e.auth = true; throw e; }
+  if (!r.ok) throw new Error(j.fehler || `HTTP ${r.status}`);
+  return j;
+}
+
+// ---------- Laden ----------
+async function laden() {
+  try {
+    const j = await api('api/konfig');
+    $('#anmeldung').hidden = true; $('#inhalt').hidden = false; $('#bar').hidden = false;
+    K = j.konfig; raeder = K.raeder.map(r => ({ ...r }));
+    $('#ver').textContent = `Version ${j.version}`;
+    fuellen(); statusZeigen(j.ha);
+    if (j.laeuft.length) $('#barMsg').textContent = `Speichern startet Supercharge neu. ${j.laeuft.join(', ')} lädt gerade – die Ladung wird danach fortgesetzt.`;
+    if (K.ha.url && K.ha.tokenGesetzt) testen(true);
+    if (!K.ha.url) tabZeigen('ha');
+  } catch (e) {
+    if (e.auth) { $('#anmeldung').hidden = false; $('#inhalt').hidden = true; $('#pw').focus(); return; }
+    document.querySelector('main').insertAdjacentHTML('beforeend', `<div class="status err">Einstellungen nicht lesbar: ${esc(e.message)}</div>`);
+  }
+}
+function statusZeigen(ha) {
+  const el = $('#haStatus'); el.hidden = false;
+  if (ha.verbunden) { el.className = 'status ok'; el.textContent = 'Supercharge ist mit Home Assistant verbunden.'; }
+  else { el.className = 'status warn'; el.textContent = `Supercharge ist nicht mit Home Assistant verbunden${ha.fehler ? ` (${ha.fehler})` : ''}.`; }
+}
+const v = (id, x) => { $(`#${id}`).value = x ?? ''; };
+function fuellen() {
+  v('haUrl', K.ha.url); $('#haSensoren').checked = K.ha.sensoren;
+  $('#haToken').placeholder = K.ha.tokenGesetzt ? '•••••••• gespeichert – leer lassen, um ihn zu behalten' : 'Token hier einfügen';
+  const l = K.laden; for (const k of Object.keys(l)) if ($(`#${k}`)) v(k, l[k]);
+  const b = K.backup; $('#bAktiv').checked = b.aktiv; v('bStart', b.start); v('bDauer', b.dauer); v('bVorher', b.vorher); v('bNachher', b.nachher);
+  $('#bTage').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => `<label><input type="checkbox" data-tag="${i}" ${b.tage[i] ? 'checked' : ''}>${TAGE[i]}</label>`).join('');
+  v('port', K.app.port); v('bind', K.app.bind === '0.0.0.0' ? '' : K.app.bind);
+  $('#pwHint').textContent = K.app.passwortGesetzt ? 'Ein Passwort ist gesetzt. Leer lassen = beibehalten.' : 'Leer lassen = kein Passwort.';
+  $('#pwDelWrap').hidden = !K.app.passwortGesetzt;
+  radListe();
+}
+
+// ---------- Räder ----------
+function radListe() {
+  $('#raeder').innerHTML = raeder.length ? raeder.map((r, i) => `
+    <div class="rad" style="--c:${FARBEN[r.farbe] ? FARBEN[r.farbe][1] : 'var(--muted)'}">
+      <div class="row" style="margin-bottom:10px"><h3>Rad ${r.slot}${r.name ? ` · ${esc(r.name)}` : ''}</h3><button class="btn del" data-del="${i}">Entfernen</button></div>
+      <div class="grid">
+        <div class="field"><label>Name</label><input data-i="${i}" data-k="name" value="${esc(r.name)}" maxlength="30" placeholder="z. B. Andi"></div>
+        <div class="field"><label>Farbe</label><select data-i="${i}" data-k="farbe">${Object.entries(FARBEN).map(([k, [n]]) => `<option value="${k}" ${r.farbe === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+        <div class="field"><label>Nummer</label><select data-i="${i}" data-k="slot">${[1, 2, 3, 4].map(n => `<option ${r.slot === n ? 'selected' : ''} ${n !== r.slot && raeder.some(x => x.slot === n) ? 'disabled' : ''}>${n}</option>`).join('')}</select></div>
+        <div class="field"></div>
+        <div class="field"><label>Schalter</label><input data-i="${i}" data-k="schalter" list="dlSchalter" value="${esc(r.schalter)}" placeholder="switch.…" spellcheck="false"></div>
+        <div class="field"><label>Leistung</label><input data-i="${i}" data-k="leistung" list="dlLeistung" value="${esc(r.leistung)}" placeholder="sensor.…_power" spellcheck="false"></div>
+        <label class="check full"><input type="checkbox" data-i="${i}" data-k="startAbfrage" ${r.startAbfrage ? 'checked' : ''}><span>Akkustand beim Start abfragen<small>Beim Tippen auf „laden“ fragt die App nach dem Akkustand laut Display (optional). Damit trifft Supercharge das Ziel genauer.</small></span></label>
+      </div>
+    </div>`).join('') : '<p class="hint">Noch kein Rad eingetragen.</p>';
+  $('#radNeu').hidden = raeder.length >= 4;
+}
+document.addEventListener('input', e => {
+  const t = e.target; if (t.dataset.i === undefined) return;
+  const r = raeder[+t.dataset.i], k = t.dataset.k;
+  r[k] = t.type === 'checkbox' ? t.checked : k === 'slot' ? +t.value : t.value;
+  if (k === 'farbe' || k === 'slot') radListe();
+  else if (k === 'name') t.closest('.rad').querySelector('h3').textContent = `Rad ${r.slot}${r.name ? ` · ${r.name}` : ''}`;
+});
+$('#radNeu').addEventListener('click', () => {
+  const slot = [1, 2, 3, 4].find(n => !raeder.some(r => r.slot === n));
+  raeder.push({ slot, name: '', farbe: ['blau', 'orange', 'gruen', 'lila'][slot - 1], schalter: '', leistung: '', startAbfrage: true });
+  radListe();
+});
+$('#raeder').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  const r = raeder[+b.dataset.del];
+  if (!confirm(`Rad ${r.slot}${r.name ? ` (${r.name})` : ''} entfernen? Ladekurve und Statistik bleiben gespeichert und sind wieder da, wenn du die Nummer später erneut vergibst.`)) return;
+  raeder.splice(+b.dataset.del, 1); radListe();
+});
+
+// ---------- Home Assistant testen ----------
+async function testen(still) {
+  $('#testInfo').textContent = 'prüfe …'; $('#testen').disabled = true;
+  try {
+    const j = await api('api/ha/test', { url: $('#haUrl').value, token: $('#haToken').value });
+    const opt = (l, mitWert) => l.map(s => `<option value="${esc(s.id)}">${esc(s.name)}${mitWert ? ` · ${esc(s.state)} ${esc(s.unit)}` : ''}</option>`).join('');
+    $('#dlSchalter').innerHTML = opt(j.schalter); $('#dlLeistung').innerHTML = opt(j.leistung, true); $('#dlTemp').innerHTML = opt(j.temperatur, true);
+    $('#testInfo').textContent = `✓ Home Assistant ${j.version} – ${j.schalter.length} Schalter, ${j.leistung.length} Leistungs- und ${j.temperatur.length} Temperatursensoren gefunden`;
+  } catch (e) {
+    $('#testInfo').textContent = still ? '' : `✗ ${e.message}`;
+  } finally { $('#testen').disabled = false; }
+}
+$('#testen').addEventListener('click', () => testen(false));
+
+// ---------- Speichern ----------
+const n = id => { const x = $(`#${id}`).value; return x === '' ? null : Number(x); };
+$('#speichern').addEventListener('click', async () => {
+  for (const r of raeder) {
+    if (!r.name.trim() || !r.schalter.trim() || !r.leistung.trim()) { tabZeigen('raeder'); alert(`Rad ${r.slot}: Name, Schalter und Leistung ausfüllen.`); return; }
+  }
+  const neu = {
+    ha: { url: $('#haUrl').value.trim(), token: $('#haToken').value.trim(), sensoren: $('#haSensoren').checked },
+    raeder,
+    laden: Object.fromEntries(Object.keys(K.laden).map(k => [k, k === 'tempEntity' ? $('#tempEntity').value.trim() : n(k)])),
+    backup: { aktiv: $('#bAktiv').checked, start: $('#bStart').value, dauer: n('bDauer'), vorher: n('bVorher'), nachher: n('bNachher'),
+      tage: [0, 1, 2, 3, 4, 5, 6].map(i => $(`[data-tag="${i}"]`).checked) },
+    app: { port: n('port'), bind: $('#bind').value.trim(), passwort: $('#appPw').value, passwortLoeschen: $('#pwDel').checked },
+  };
+  $('#speichern').disabled = true;
+  try {
+    const j = await api('api/konfig', neu);
+    // neues Passwort gleich für die App merken
+    if (neu.app.passwortLoeschen) appCfg.webPass = ''; else if (neu.app.passwort) appCfg.webPass = neu.app.passwort;
+    try { localStorage.setItem(CFG_KEY, JSON.stringify(appCfg)); } catch (e) { /* egal */ }
+    $('#barMsg').textContent = 'Gespeichert – Supercharge startet neu …';
+    const ziel = Number(j.port) && Number(j.port) !== Number(location.port || 80) ? `${location.protocol}//${location.hostname}:${j.port}/einrichtung` : null;
+    setTimeout(() => { if (ziel) location.href = ziel; else location.reload(); }, 2500);
+  } catch (e) {
+    $('#speichern').disabled = false;
+    $('#barMsg').textContent = `Speichern fehlgeschlagen: ${e.message}`;
+  }
+});
+
+// ---------- Protokoll ----------
+async function logLaden() {
+  try {
+    const j = await api('api/log');
+    const z = d => new Date(d).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    $('#log').innerHTML = j.zeilen.slice().reverse().map(x => `<div class="${x.lvl}">${z(x.t)}  ${esc(x.msg)}</div>`).join('') || 'Noch keine Meldungen.';
+  } catch (e) { $('#log').textContent = e.message; }
+}
+$('#logNeu').addEventListener('click', logLaden);
+
+// ---------- Reiter ----------
+function tabZeigen(t) {
+  $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  $$('[data-sec]').forEach(s => { s.hidden = s.dataset.sec !== t; });
+  if (t === 'log') logLaden();
+}
+$('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tabZeigen(b.dataset.tab); });
+
+$('#pwOk').addEventListener('click', () => { appCfg.webPass = $('#pw').value; try { localStorage.setItem(CFG_KEY, JSON.stringify(appCfg)); } catch (e) { /* egal */ } laden(); });
+$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#pwOk').click(); });
+laden();
+})();
+</script>
+</body>
+</html>
